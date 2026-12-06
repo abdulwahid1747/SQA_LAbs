@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Board</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    .chessboard {
+      width: 400px;
+      height: 400px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border: 5px solid black;
+    }
+
+    .black {
+      background-color: #000;
+    }
+
+    .white {
+      background-color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="chessboard">
+    <!-- Generate 64 squares -->
+    <script>
+      const board = document.querySelector('.chessboard');
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const square = document.createElement('div');
+          if ((row + col) % 2 === 0) {
+            square.className = 'white';
+          } else {
+            square.className = 'black';
+          }
+          board.appendChild(square);
+        }
+      }
+    </script>
+  </div>
+</body>
+</html>
